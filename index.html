@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home - Solar App</title>
+    <style>
+        body { font-family: Arial; text-align: center; background-color: #f9f9f9; padding: 40px; }
+        a { display: inline-block; margin: 10px; padding: 10px 20px; background: #007bff; color: white; border-radius: 6px; text-decoration: none; }
+        a:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Solar System Explorer 🌎</h1>
+    <p>It is currently {{ month }} {{ year }}.</p>
+
+    <a href="/solar-system">View Solar System Info</a>
+    <a href="/planets">All Planets</a>
+    <a href="/featured">Featured Planets</a>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% extends "base.html" %}
+{% block title %}Home — Flask Date App{% endblock %}
+{% block content %}
+    <p>The current year is {{ year }}.</p>
+    <p>The current month is {{ month }}.</p>
+{% if month in ["March", "April", "May"] %}
+    <p>It’s Springtime! ￿</p>
+{% elif month in ["June", "July", "August"] %}
+    <p>It’s Summer! ☀️</p>
+{% elif month in ["September", "October", "November"] %}
+    <p>It’s Fall! ￿</p>
+{% else %}
+    <p>It’s Winter! ❄️</p>
+ {% endif %}
+{% endblock %}
+

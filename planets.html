@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f7f7f7; }
+        h1 { color: #333; }
+        .planet {
+            background: #fff;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .featured { border-left: 6px solid gold; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+
+    {% for planet in planets %}
+        <div class="planet {% if planet.is_featured %}featured{% endif %}">
+            <strong>{{ planet.name }}</strong> — {{ planet.type }}<br>
+            Created {{ planet.created_at|time_since }}
+            {% if planet.is_featured %} 🌟{% endif %}
+        </div>
+    {% endfor %}
+
+    {% if not planets %}
+        <p>No planets found.</p>
+    {% endif %}
+
+    <p>
+        <a href="/">🏠 Home</a> |
+        <a href="/planets">All Planets</a> |
+        <a href="/featured">Featured Only</a>
+    </p>
+</body>
+</html>

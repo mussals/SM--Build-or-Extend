@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Solar System</title>
+    <style>
+        body { font-family: Arial; background: #222; color: #eee; text-align: center; padding: 40px; }
+        h1 { color: #ffcc00; }
+        a { color: #00bfff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>The Solar System</h1>
+    <p>Our solar system has <strong>{{ planet_count }}</strong> planets.</p>
+    <p><a href="/">🏠 Back to Home</a></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+{% extends "base.html" %}
+{% block content %}
+    <h1>About the Solar System</h1>
+    <p>The solar system consists of the Sun and the objects that orbit it, including planets, moons, asteroids, and comets. Some of the planets are Earth, Jupiter, Neptune, Mars, Uranus, Mercury, Venus, Saturn.</p>
+    <p>Number of planets: {{ planet_count }}</p>
+{% endblock %}
